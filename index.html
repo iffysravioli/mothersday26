@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Mother’s Day</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
+      background: linear-gradient(#aee7ff 0%, #d9f7ff 43%, #9bd475 43%, #76bd5a 100%);
+      color: #4a3524;
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100vh;
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 14px;
+    }
+
+    header {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fff8d9;
+      border: 3px solid #dfb86a;
+      border-radius: 999px;
+      padding: 8px 18px;
+      color: #795333;
+      box-shadow: 0 5px 0 rgba(121, 83, 51, 0.16);
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 4.8rem);
+      color: #7b4b2a;
+      text-shadow: 3px 4px 0 rgba(255, 255, 255, 0.65);
+      letter-spacing: -1px;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 8px auto 0;
+      background: rgba(255, 249, 219, 0.92);
+      border: 3px solid #dfb86a;
+      border-radius: 24px;
+      padding: 12px 18px;
+      line-height: 1.5;
+      font-size: 1rem;
+      box-shadow: 0 6px 0 rgba(121, 83, 51, 0.14);
+    }
+
+    .one-page {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .garden-card,
+    .side-card,
+    .note-board {
+      background: rgba(255, 248, 219, 0.94);
+      border: 4px solid #d6aa62;
+      border-radius: 28px;
+      box-shadow: 0 8px 0 rgba(116, 79, 42, 0.2);
+    }
+
+    .garden-card {
+      padding: 18px;
+      min-height: 500px;
+    }
+
+    .garden {
+      height: 100%;
+      min-height: 500px;
+      border-radius: 24px;
+      background: linear-gradient(#c2edff 0%, #e7fbff 52%, #9bd475 52%, #76bd5a 100%);
+      position: relative;
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 999px;
+      height: 38px;
+      width: 120px;
+      top: 45px;
+      left: 10%;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+    }
+
+    .cloud::before {
+      width: 56px;
+      height: 56px;
+      left: 18px;
+      top: -27px;
+    }
+
+    .cloud::after {
+      width: 48px;
+      height: 48px;
+      right: 18px;
+      top: -20px;
+    }
+
+    .cloud.two {
+      left: 68%;
+      top: 88px;
+      transform: scale(0.75);
+    }
+
+    .progress {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      background: rgba(255, 248, 217, 0.95);
+      border: 3px solid #d6aa62;
+      border-radius: 18px;
+      padding: 10px 12px;
+      font-weight: bold;
+      line-height: 1.6;
+      box-shadow: 0 4px 0 rgba(116, 79, 42, 0.14);
+      z-index: 4;
+    }
+
+    .soil {
+      position: absolute;
+      bottom: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 245px;
+      height: 76px;
+      background: #8b5a35;
+      border-radius: 50%;
+      box-shadow: inset 0 -10px 0 rgba(62, 34, 18, 0.18);
+      z-index: 1;
+    }
+
+    .plant {
+      position: absolute;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%);
+      width: 290px;
+      height: 305px;
+      z-index: 2;
+    }
+
+    .seed {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 60px;
+      background: #7a4b2a;
+      border-radius: 60% 60% 50% 50%;
+      box-shadow: inset -7px -8px 0 rgba(0, 0, 0, 0.13);
+      transition: all 0.6s ease;
+    }
+
+    .sprout,
+    .stem,
+    .leaf,
+    .flower {
+      position: absolute;
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .sprout {
+      left: 50%;
+      bottom: 42px;
+      width: 8px;
+      height: 60px;
+      background: #3e8a3d;
+      border-radius: 999px;
+      transform: translateX(-50%) scaleY(0.2);
+      transform-origin: bottom;
+    }
+
+    .stem {
+      left: 50%;
+      bottom: 42px;
+      width: 10px;
+      height: 170px;
+      background: #3e8a3d;
+      border-radius: 999px;
+      transform: translateX(-50%) scaleY(0.2);
+      transform-origin: bottom;
+    }
+
+    .leaf {
+      width: 60px;
+      height: 36px;
+      background: #4caf50;
+      border-radius: 80% 0 80% 0;
+      bottom: 118px;
+      left: 120px;
+      transform: rotate(-25deg) scale(0.2);
+    }
+
+    .leaf.right {
+      left: 145px;
+      bottom: 146px;
+      transform: rotate(115deg) scale(0.2);
+    }
+
+    .flower {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      cursor: pointer;
+      transform: scale(0.1);
+      bottom: 172px;
+      pointer-events: none;
+    }
+
+    .stage-3 .flower {
+      pointer-events: auto;
+    }
+
+    .flower.me {
+      left: 32px;
+    }
+
+    .flower.brother {
+      right: 32px;
+    }
+
+    .petal {
+      position: absolute;
+      width: 50px;
+      height: 60px;
+      background: #ff82ac;
+      border-radius: 50%;
+      left: 31px;
+      top: 2px;
+      transform-origin: 25px 54px;
+      border: 2px solid rgba(123, 75, 42, 0.14);
+    }
+
+    .flower.brother .petal {
+      background: #65b7ff;
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg); }
+    .petal:nth-child(2) { transform: rotate(72deg); }
+    .petal:nth-child(3) { transform: rotate(144deg); }
+    .petal:nth-child(4) { transform: rotate(216deg); }
+    .petal:nth-child(5) { transform: rotate(288deg); }
+
+    .center {
+      position: absolute;
+      left: 38px;
+      top: 40px;
+      width: 36px;
+      height: 36px;
+      background: #8b5a35;
+      border-radius: 50%;
+      border: 3px solid #fff5bd;
+      z-index: 2;
+    }
+
+    .flower-label {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff8d9;
+      border: 2px solid #d6aa62;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      color: #704929;
+      font-weight: bold;
+    }
+
+    .stage-1 .seed {
+      width: 34px;
+      height: 42px;
+    }
+
+    .stage-1 .sprout {
+      opacity: 1;
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .stage-2 .seed {
+      opacity: 0.15;
+    }
+
+    .stage-2 .sprout,
+    .stage-2 .stem,
+    .stage-2 .leaf {
+      opacity: 1;
+    }
+
+    .stage-2 .sprout,
+    .stage-2 .stem {
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .stage-2 .leaf {
+      transform: rotate(-25deg) scale(1);
+    }
+
+    .stage-2 .leaf.right {
+      transform: rotate(115deg) scale(1);
+    }
+
+    .stage-3 .seed {
+      opacity: 0;
+    }
+
+    .stage-3 .sprout,
+    .stage-3 .stem,
+    .stage-3 .leaf,
+    .stage-3 .flower {
+      opacity: 1;
+    }
+
+    .stage-3 .sprout,
+    .stage-3 .stem {
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .stage-3 .leaf {
+      transform: rotate(-25deg) scale(1);
+    }
+
+    .stage-3 .leaf.right {
+      transform: rotate(115deg) scale(1);
+    }
+
+    .stage-3 .flower {
+      transform: scale(1);
+      animation: bloom 1s ease;
+    }
+
+    @keyframes bloom {
+      0% { transform: scale(0.1) rotate(-20deg); }
+      70% { transform: scale(1.14) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .side-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .side-card h2 {
+      text-align: center;
+      color: #7b4b2a;
+      font-size: 1.45rem;
+    }
+
+    .instruction {
+      text-align: center;
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+
+    .tool {
+      border: none;
+      user-select: none;
+      cursor: pointer;
+      background: #fffdf0;
+      border: 3px solid #d6aa62;
+      border-radius: 22px;
+      padding: 15px 12px;
+      text-align: center;
+      font-size: 2.1rem;
+      box-shadow: 0 6px 0 rgba(116, 79, 42, 0.14);
+      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+      color: #4a3524;
+    }
+
+    .tool:hover {
+      transform: translateY(-3px);
+      background: #fff8d9;
+    }
+
+    .tool span {
+      display: block;
+      font-size: 0.94rem;
+      margin-top: 6px;
+      color: #6c4a2f;
+      font-weight: bold;
+    }
+
+    .tool.used {
+      opacity: 0.48;
+      pointer-events: none;
+      transform: none;
+    }
+
+    .note-board {
+      padding: 16px 18px;
+    }
+
+    .animal-note {
+      background: #fffdf0;
+      border: 3px solid #d6aa62;
+      border-radius: 24px;
+      padding: 16px;
+      line-height: 1.55;
+      box-shadow: inset 0 0 0 4px rgba(255, 237, 185, 0.7);
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 12px;
+      align-items: start;
+      font-size: 0.98rem;
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #f9d27d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      border: 3px solid #b98040;
+    }
+
+    .message-box strong {
+      color: #7b4b2a;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(72, 48, 31, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 20px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(620px, 100%);
+      background: #fffdf0;
+      border: 4px solid #d6aa62;
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: 0 14px 0 rgba(116, 79, 42, 0.28);
+      position: relative;
+      animation: pop 0.25s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close {
+      position: absolute;
+      right: 18px;
+      top: 14px;
+      border: none;
+      background: #f5c2ce;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: #704929;
+    }
+
+    .modal-card h3 {
+      font-size: 2rem;
+      color: #7b4b2a;
+      margin-bottom: 14px;
+      padding-right: 44px;
+    }
+
+    .modal-card p {
+      line-height: 1.85;
+      font-size: 1.1rem;
+    }
+
+    .confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 22px;
+      animation: sparkle 1.2s ease forwards;
+    }
+
+    @keyframes sparkle {
+      from { transform: translateY(0) scale(0.6); opacity: 1; }
+      to { transform: translateY(-80px) scale(1.4); opacity: 0; }
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        display: block;
+      }
+
+      .one-page {
+        grid-template-columns: 1fr;
+      }
+
+      .garden-card {
+        margin-bottom: 16px;
+      }
+
+      .side-card {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 12px;
+      }
+
+      .garden-card,
+      .side-card,
+      .note-board {
+        border-radius: 22px;
+      }
+
+      .garden-card {
+        padding: 12px;
+      }
+
+      .garden {
+        min-height: 430px;
+      }
+
+      .plant {
+        transform: translateX(-50%) scale(0.82);
+        transform-origin: bottom center;
+      }
+
+      .progress {
+        font-size: 0.82rem;
+      }
+
+      .animal-note {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="tag">A little garden grown with love</div>
+      <h1>Happy Mother’s Day, Mom</h1>
+      <p class="intro">
+        From both of us, this garden is a small reminder that everything you poured into us has grown into love, strength, and gratitude. Click the water, sunshine, and heart to help the seed bloom.
+      </p>
+    </header>
+
+    <section class="one-page">
+      <div class="garden-card">
+        <div class="garden" id="garden">
+          <div class="cloud"></div>
+          <div class="cloud two"></div>
+
+          <div class="progress" id="progress">
+            Water: ○<br />Sun: ○<br />Love: ○
+          </div>
+
+          <div class="soil"></div>
+
+          <div class="plant" id="plant">
+            <div class="seed"></div>
+            <div class="sprout"></div>
+            <div class="stem"></div>
+            <div class="leaf"></div>
+            <div class="leaf right"></div>
+
+            <div class="flower me" onclick="openNote('me')" title="Click to read my note">
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="center"></div>
+              <div class="flower-label">Ife</div>
+            </div>
+
+            <div class="flower brother" onclick="openNote('brother')" title="Click to read Tola’s note">
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="petal"></div>
+              <div class="center"></div>
+              <div class="flower-label">Tola</div>
+            </div>
+          </div>
+          <div class="confetti" id="confetti"></div>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <h2>Grow the Garden</h2>
+        <p class="instruction">Click each gift to help Mom’s garden bloom into two flowers.</p>
+
+        <button class="tool" data-tool="water" onclick="collectTool('water')">💧<span>Add Water</span></button>
+        <button class="tool" data-tool="sun" onclick="collectTool('sun')">☀️<span>Add Sunshine</span></button>
+        <button class="tool" data-tool="love" onclick="collectTool('love')">💗<span>Add Love</span></button>
+      </aside>
+    </section>
+
+    <section class="note-board">
+      <div class="animal-note">
+        <div class="avatar">🌸</div>
+        <div class="message-box">
+          <strong>Dear Mom,</strong><br />
+          This little seed represents the love you planted in us. Every prayer, lesson, hug, sacrifice, and word of encouragement helped us grow. When the flowers bloom, click each one to read the notes we wrote just for you.
+She is clothed with strength and dignity; she can laugh at the days to come. Her children arise and call her blessed; her husband also, and he praises her. - Proverbs 31:25,28
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="close" onclick="closeNote()">×</button>
+      <h3 id="modalTitle">A note for Mom</h3>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <script>
+    const collected = {
+      water: false,
+      sun: false,
+      love: false
+    };
+
+    const notes = {
+      me: {
+        title: "Ife's note to you, Mom",
+        text: "Mom, thank you for being my safe place, my biggest supporter, and one of the greatest blessings in my life. Your love has shaped me in ways I will never stop being grateful for. I love you so much!"
+      },
+      brother: {
+        title: "Tola’s note to you, Mom",
+        text: "To the best mom ever\nthank you mom for always believing in me and trusting all my descions. you mean the world to me mom i love you"
+      }
+    };
+
+    const plant = document.getElementById("plant");
+    const progress = document.getElementById("progress");
+    const confetti = document.getElementById("confetti");
+
+    function collectTool(toolName) {
+      if (collected[toolName]) return;
+
+      collected[toolName] = true;
+      document.querySelector(`[data-tool="${toolName}"]`).classList.add("used");
+      updateGarden();
+    }
+
+    function updateGarden() {
+      const count = Object.values(collected).filter(Boolean).length;
+
+      progress.innerHTML = `
+        Water: ${collected.water ? "●" : "○"}<br />
+        Sun: ${collected.sun ? "●" : "○"}<br />
+        Love: ${collected.love ? "●" : "○"}
+      `;
+
+      plant.className = "plant";
+      if (count === 1) plant.classList.add("stage-1");
+      if (count === 2) plant.classList.add("stage-2");
+      if (count === 3) {
+        plant.classList.add("stage-3");
+        celebrate();
+      }
+    }
+
+    function celebrate() {
+      confetti.innerHTML = "";
+      const symbols = ["🌸", "💗", "✨", "🌼", "💐", "🦋"];
+      for (let i = 0; i < 30; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        sparkle.style.left = Math.random() * 100 + "%";
+        sparkle.style.top = 58 + Math.random() * 32 + "%";
+        sparkle.style.animationDelay = Math.random() * 0.4 + "s";
+        confetti.appendChild(sparkle);
+      }
+    }
+
+    function openNote(person) {
+      const grown = Object.values(collected).every(Boolean);
+      if (!grown) return;
+
+      document.getElementById("modalTitle").textContent = notes[person].title;
+      document.getElementById("modalText").textContent = notes[person].text;
+      document.getElementById("modal").classList.add("show");
+    }
+
+    function closeNote() {
+      document.getElementById("modal").classList.remove("show");
+    }
+
+    document.getElementById("modal").addEventListener("click", event => {
+      if (event.target.id === "modal") closeNote();
+    });
+  </script>
+</body>
+</html>
